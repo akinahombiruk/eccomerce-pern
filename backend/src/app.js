@@ -1,9 +1,13 @@
 const express = require("express");
 const pool = require("./config/db");
+const productRoutes = require("./routes/productroutes");
 
 const app = express();
 
-// TEST ROUTE: DB connection
+// Middleware
+app.use(express.json());
+
+// Root route – DB test
 app.get("/", async (req, res) => {
   try {
     const result = await pool.query("SELECT NOW()");
@@ -16,5 +20,8 @@ app.get("/", async (req, res) => {
     res.status(500).json({ error: "DB connection failed" });
   }
 });
+
+// Product routes
+app.use("/products", productRoutes);
 
 module.exports = app;
